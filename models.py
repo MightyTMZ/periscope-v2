@@ -83,6 +83,7 @@ class ResearchAgent:
         self.usage = 0
         self.timeout = ResearchAgent.DEFAULT_TIMEOUT
         self.run_duration = 0
+        self.children = [] # 1st level child agents
 
     def get_id(self):
         return self.agent_id
@@ -95,6 +96,14 @@ class ResearchAgent:
 
     def get_name(self):
         return self.name
+
+    def get_children(self):
+        return self.children
+
+    def get_teammate_agents(self):
+        if self.parent is None:
+            return []
+        return [child for child in self.parent.get_children() if child.get_id() != self.get_id()]
 
     def is_chief(self) -> bool:
         return self.parent is None
