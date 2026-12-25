@@ -201,3 +201,10 @@ INFORMATION_GAIN_CATEGORIES = {
     "New lead discovery": "Reveals a valuable new investigation",
     "Research constraint discovery": "Establishes why something cannot be determined"
 }
+
+EXPECTED_VALUE_OF_FURTHER_RESEARCH = """
+What is the most valuable research action I could perform next, and is that action more valuable than reporting what I already know?
+"""
+
+# This is closely related to the value-of-information and value-of-computation concepts in decision theory. A metareasoning system selects further investigative or computational actions based on how much they are expected to improve the resulting decision.
+# https://aima.eecs.berkeley.edu/~russell/papers/ptai13-intelligence.pdf#page=8
