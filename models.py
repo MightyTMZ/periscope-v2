@@ -70,9 +70,45 @@ class ResearchContract:
     
 class ResearchAgent: 
     def __init__(self, name: str, parent: 'ResearchAgent' = None):
+        self.agent_id = str(uuid4()) # for identifying indivdual agents in the graph to track agent relationships
         self.name = name
         self.parent = parent
         self.assigned_contracts = []
+        self.inbox = [] # stores incoming messages from another agent
+
+    def get_id(self):
+        return self.agent_id
+
+    def get_parent(self):
+        if self.parent is None:
+            return None
+
+        return self.parent.get_id()
+
+    def get_name(self):
+        return self.name
 
     def is_chief(self) -> bool:
         return self.parent is None
+
+    def send_message(self, recipient: 'ResearchAgent', message: str):
+        recipient.inbox.append((self, message))
+
+    def add_research_contract(self, contract: ResearchContract):
+        self.assigned_contracts.append(contract)
+
+    def read_latest_message(self):
+        if not self.inbox:
+            return None
+        latest_message = self.inbox[-1]
+
+        return latest_message
+
+    def read_message(self, index: int):
+        if index < 0 or index >= len(self.inbox):
+            return None
+        return self.inbox[index]
+
+    def escalate(self, message: str):
+        if self.parent:
+            self.send_message(self.parent, message)
