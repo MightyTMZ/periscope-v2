@@ -69,12 +69,20 @@ class ResearchContract:
 
     
 class ResearchAgent: 
+
+    DEFAULT_BUDGET = 100 # turns
+    DEFAULT_TIMEOUT = 10 # minutes
+
     def __init__(self, name: str, parent: 'ResearchAgent' = None):
         self.agent_id = str(uuid4()) # for identifying indivdual agents in the graph to track agent relationships
         self.name = name
         self.parent = parent
         self.assigned_contracts = []
         self.inbox = [] # stores incoming messages from another agent
+        self.budget = ResearchAgent.DEFAULT_BUDGET
+        self.usage = 0
+        self.timeout = ResearchAgent.DEFAULT_TIMEOUT
+        self.run_duration = 0
 
     def get_id(self):
         return self.agent_id
