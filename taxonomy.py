@@ -1,5 +1,30 @@
 """Taxonomy for research decisions and judgement dimensions"""
 
+DEFAULT_BUDGET_CONSERVATION = 1000 # research units, prevent infinite research loops
+
+# E.g. 
+# Orchestrator: 1,000 research units
+# │
+# ├── Product Research:          250
+# │   ├── Documentation:         100
+# │   ├── Feature Analysis:       80
+# │   └── Retained Budget:        70
+# │
+# ├── Pricing Research:          150
+# ├── Customer Research:         250
+# ├── Strategic Research:        200
+# └── Orchestrator Reserve:      150
+
+SHARED_RESEARCH_REGISTRY_ITEM_TYPES = {
+    "Questions": "Research questions already assigned.",
+    "Completed investigations": "Investigations that have been completed.",
+    "Sources": "Sources already retrieved.",
+    "Evidence": "Evidence already extracted.",
+    "Active branches": "Active research branches.",
+    "Dependencies": "Outstanding dependencies.",
+    "Hypotheses": "Existing hypotheses.",
+}
+
 DECISIONS = {
     "Persist": "Dig deeper into this",
     "Pivot": "Change research strategy",

@@ -1,11 +1,15 @@
 from typing import List
 from uuid import uuid4
 
+from taxonomy import DEFAULT_BUDGET_CONSERVATION
+
 class ResearchSession:
     def __init__(self, objective: str):
         self.session_id = str(uuid4())
         self.objective = objective
         self.agents = []
+        self.shared_budget = DEFAULT_BUDGET_CONSERVATION
+        self.shared_research_registry = []
 
     def add_agent(self, agent: 'ResearchAgent'):
         self.agents.append(agent)
