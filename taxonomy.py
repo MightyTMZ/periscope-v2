@@ -55,6 +55,12 @@ PERSISTENCE_RULES = [
     "A required question remains uninvestigated.",
     "A decision-critical question is only partially resolved and a promising research approach remains available",
     "A newly discovered dependency prevents a reliable answer",
+    "A material contradiction has emerged.",
+    "A promising source remains partially explored.",
+    "The current research strategy continues to produce meaningful information.",
+    "A specific uncertainty can probably be reduced through an identifiable next action.",
+    "The current evidence is insufficient for the intended conclusion.",
+    "The next action has positive expected research value.",
 ]
 
 STOPPING_RULES = [
@@ -208,3 +214,66 @@ What is the most valuable research action I could perform next, and is that acti
 
 # This is closely related to the value-of-information and value-of-computation concepts in decision theory. A metareasoning system selects further investigative or computational actions based on how much they are expected to improve the resulting decision.
 # https://aima.eecs.berkeley.edu/~russell/papers/ptai13-intelligence.pdf#page=8
+
+NEXT_ACTION_EVALUATION = {
+    "Decision impact": "	How much could the answer affect the parent objective?",
+    "Resolution potential": "How likely is this action to improve the answer?",
+    "Evidence improvement": "Could it produce more authoritative or independent evidence?",
+    "Discovery potential": "Could it uncover a consequential new lead?",
+    "Remaining uncertainty": "Is there meaningful uncertainty to resolve?",
+    "Redundancy": "How likely is this action to repeat existing evidence?",
+    "Cost": "How much time and money will it consume?",
+    "Opportunity cost": "Is another available investigation more valuable?"
+}
+
+# Rules for determining when to pivot the research strategy.
+PIVOT_RULES = [
+    "Multiple sources repeat the same original information", 
+    "The current source cannot answer the real question.",
+    "The current search terminology is ineffective.",
+    "The company does not directly disclose the information.",
+    "Another type of evidence could better establish the answer.",
+    "The current research approach has reached local saturation.",
+    "New information changes the nature of the investigation.",
+]
+
+EXAMPLE_PIVOT_SCENARIOS = [
+    {"scenario": "Company does not disclose revenue", "action": "Investigate defensible estimation methods"},
+    {"scenario": "Homepage provides vague feature descriptions", "action": "Investigate product documentation"},
+    {"scenario": "Pricing is not publicly disclosed", "action": "Investigate comparable contracts and customer reports"},
+    {"scenario": "Current website does not reveal strategic change", "action": "Investigate historical website versions"},
+    {"scenario": "Company claims strong adoption", "action": "Investigate independent customer evidence"},
+    {"scenario": "Multiple articles repeat the same announcement", "action": "Locate the original announcement"},
+    {"scenario": "Direct evidence is inaccessible", "action": "Identify observable indirect indicators"},
+    {"scenario": "Search results are dominated by generic content", "action": "Change terminology or source category"}
+]
+
+EXPAND_RULES = [
+    "A discovery reveals a previously unknown dependency.",
+    "The original question was based on an incomplete assumption.",
+    "A relevant anomaly appears.",
+    "A newly discovered distinction changes how the question should be answered.",
+    "A weak signal has meaningful implications for the assignment.",
+    "An inexpensive follow-up could establish a valuable insight."
+]
+
+ESCALATE_RULES = [
+    "A discovery materially affects the broader investigation.",
+    "Another agent would be better positioned to investigate a lead.",
+    "It discovers information that invalidates a parent assumption.",
+    "It identifies an important question beyond its scope.",
+    "Resolving an uncertainty requires more resources than allocated.",
+    "A dependency requires another agent's findings.",
+    "Further investigation is potentially valuable but not justified within its local assignment."
+]
+
+REPORT_STATUSES = {
+    "SATISFIED": "The evidence requirements and essential questions have been satisfied",
+    "SATURATED": "Remaining accessible approaches offer little meaningful new information",
+    "LOW_VALUE": "Further research is unlikely to justify its cost",
+    "INCONCLUSIVE": "Available evidence cannot distinguish competing explanations",
+    "BLOCKED": "Required information cannot be accessed or established",
+    "BUDGET_EXHAUSTED": "The allocated research resources are depleted",
+    "SUPERSEDED": "Another agent or new evidence has made the assignment unnecessary",
+    "CANCELLED": "The parent has terminated the assignment"
+}
