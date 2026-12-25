@@ -138,3 +138,66 @@ COMMON_CONTRADICTION_TYPES = [
 CONTRADICTION_PERSISTENCE_RULE = "Persist when resolving a contradiction could materially alter the conclusion and a promising way to resolve it exists."
 CONTRADICTION_STOPPING_RULE = "Stop when a contradiction has been resolved, explained, established as immaterial, or documented as unresolved after reasonable investigation. Any important unresolved contradiction must be documented in the final report."
 
+
+# Peripheral signals - Is there something important I haven't thought to look for?
+PERIPHERAL_SIGNAL_TRIGGERS  = [
+    { "trigger": "Unexpected terminology", "question_generated": "What does this mean, and why is it being used?" },
+    { "trigger": "Unexpected product", "question_generated": "Why does this company offer this?" },
+    { "trigger": "Unexpected customer segment", "question_generated": "Is the company entering a different market?" },
+    { "trigger": "Unexpected limitation", "question_generated": "What is the commercial or operational consequence?" },
+    { "trigger": "Repeated complaint", "question_generated": "Does this represent a broader customer problem?" },
+    { "trigger": "New business relationship", "question_generated": "What does this relationship enable?" },
+    { "trigger": "Disappearing feature", "question_generated": "Why was it removed or deemphasized?" },
+    { "trigger": "Newly introduced pricing metric", "question_generated": "Is the monetization model changing?" },
+    { "trigger": "Unusual emphasis", "question_generated": "Why is the company drawing attention to this?" },
+    { "trigger": "Meaningful absence", "question_generated": "Would we reasonably expect this information to exist?" },
+    { "trigger": "Outlier", "question_generated": "What makes this observation different?" },
+    { "trigger": "Sudden historical change", "question_generated": "What might have caused the change?" }
+]
+
+PERIPHERAL_VISION_RULE = """An interesting discovery does not automatically imply a valuable suggestion. 
+Evaluate against four questions: 
+- Is this relevant to my assignment?
+If yes, expand the investigation. If relevant but beyond scope or resources, escalate.
+- Could this affect the broader founder objective?
+- Is there a realistic way to investigate it?
+If yes, investigate further. If no, consider deprioritizing or escalating.
+- Am I the appropriate person to investigate this based on my assignment, primary objective, required questions, secondary questions, decision critical unknowns, or scope?
+If no, send a research lead upstream. 
+"""
+
+
+# Marginal information gain
+# Evaluate whether additional information provides meaningful insight/value.
+# Consider the cost of obtaining the information versus the potential benefit it provides.
+# If the expected value of the information is low relative to the effort required, it may be research diminishing.
+
+EXAMPLE_RESEARCH_TRAJECTORY = [
+    {"action": "Read pricing page", "result": "Discovered three plans and published prices", "information_gain": "Very high"},
+    {"action": "Read pricing FAQ", "result": "Discovered annual discounts", "information_gain": "Medium"},
+    {"action": "Read usage documentation", "result": "Discovered credit restrictions", "information_gain": "Very high"},
+    {"action": "Read customer review", "result": "Discovered usage-related complaint", "information_gain": "Medium"},
+    {"action": "Read comparison article", "result": "Repeated published prices", "information_gain": "None"},
+    {"action": "Read another comparison", "result": "Repeated published prices", "information_gain": "None"},
+    {"action": "Read another pricing review", "result": "Confirmed existing information from the same source", "information_gain": "None"},
+    {"action": "Read commercial terms", "result": "Discovered additional usage conditions", "information_gain": "High"}
+]
+
+SATURATION_RULE = """Saturation occurs when additional research yields diminishing returns.
+Distinguish between local and global saturation: 
+
+- Local saturation: A particular source, query, or research strategy is no longer productive.
+- Global saturation: The remaining reasonable research approaches are unlikely to produce meaningful additional evidence.
+"""
+
+
+INFORMATION_GAIN_CATEGORIES = {
+    "Novel factual evidence": "Information that presents new, verifiable facts not previously known. Helps establish a previously unknown fact.",
+    "Corroboration": "Information that strengthens a material claim through independent evidence.",
+    "Uncertainty reduction": "Narrows the range of plausible outcomes or explanations, reducing ambiguity and increasing confidence in the current understanding.",
+    "Contradiction discovery": "Challenges an existing finding",
+    "Contradiction resolution": "Explains an inconsistency",
+    "Hypothesis discrimination": "Helps distinguish between competing explanations",
+    "New lead discovery": "Reveals a valuable new investigation",
+    "Research constraint discovery": "Establishes why something cannot be determined"
+}
