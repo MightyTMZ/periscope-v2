@@ -7,7 +7,8 @@ DECISIONS = {
     # An agent that has no subagents does not necessarily need to spawn another agent to expand its investigation. 
     # It can pursue a bounded follow-up by itself
     "Escalate": "Notify the parent of discovery",
-    "Report": "Return findings"
+    "Report": "Return findings",
+    "Delegate": "Break the task into sub-tasks and assign them to subagents. Act as the coordinator for their efforts",
 }
 
 
@@ -225,6 +226,17 @@ NEXT_ACTION_EVALUATION = {
     "Cost": "How much time and money will it consume?",
     "Opportunity cost": "Is another available investigation more valuable?"
 }
+
+DELEGATE_THRESHOLD  = [
+    "Each subagent has a distinct, answerable objective",
+    "Requires substantial independent work or specialist analysis.",
+    "Can be performed with limited additional context", 
+    "Has sufficient expected value",
+    "Is not already being performed",
+    "Justifies the overhead of delegation",
+    "If none are satisfied, delegation may not be justified and should peform the follow-up action itself."
+]
+
 
 # Rules for determining when to pivot the research strategy.
 PIVOT_RULES = [
