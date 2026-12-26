@@ -1,7 +1,7 @@
 from typing import List
 from uuid import uuid4
 
-from taxonomy import DEFAULT_BUDGET_CONSERVATION
+from research_taxonomy import DEFAULT_BUDGET_CONSERVATION
 
 class ResearchSession:
     def __init__(self, objective: str):
