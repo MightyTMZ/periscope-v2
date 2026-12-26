@@ -23,3 +23,17 @@ Some rules are enforced in code, not left to a model:
 - An insight must cite at least one checked observation, and must go through the skeptic, which never sees the original reasoning.
 - An inference from a single site can't be rated high confidence.
 - Research stops at half the budget so there is money left to analyse. Calls already in flight can overshoot slightly.
+
+
+## Intellectual Foundation
+
+The principle that Periscope v2 operates on is drew from, but not reproduced verbatim from, six foundational books: 
+
+- *The Secret Language of Competitive Intelligence: How to See Through and Stay Ahead of Business Disruptions, Distortions, Rumors, and Smoke Screens* — Leonard M. Fuld
+- *How to Measure Anything: Finding the Value of Intangibles in Business* — Douglas W. Hubbard
+- *Superforecasting: The Art and Science of Prediction* — Philip E. Tetlock and Dan Gardner
+- *Competitive Strategy: Techniques for Analyzing Industries and Competitors* — Michael E. Porter
+- *The Craft of Research* — Wayne C. Booth, Gregory G. Colomb, Joseph M. Williams, Joseph Bizup, and William T. FitzGerald
+- *Peripheral Vision: Detecting the Weak Signals That Will Make or Break Your Company* — George S. Day and Paul J. H. Schoemaker
+
+Their principles and methodologies are translated into the architecture and decision-making processes of Periscope's multiagent AI system (from how agents investigate leads and evaluate evidence to how they challenge assumptions, recognize weak signals, quantify uncertainty, and ultimately determine what matters)
