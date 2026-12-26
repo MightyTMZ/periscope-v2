@@ -9,7 +9,7 @@ class ResearchSession:
         self.objective = objective
         self.agents = []
         self.shared_budget = DEFAULT_BUDGET_CONSERVATION
-        self.shared_research_registry = []
+        self.shared_research_registry = {}
 
     def add_agent(self, agent: 'ResearchAgent'):
         self.agents.append(agent)
@@ -77,9 +77,10 @@ class ResearchAgent:
     DEFAULT_BUDGET = 100 # turns
     DEFAULT_TIMEOUT = 10 # minutes
 
-    def __init__(self, name: str, parent: 'ResearchAgent' = None):
+    def __init__(self, name: str, research_session: ResearchSession, parent: 'ResearchAgent' = None):
         self.agent_id = str(uuid4()) # for identifying indivdual agents in the graph to track agent relationships
         self.name = name
+        self.research_session = research_session
         self.parent = parent
         self.assigned_contracts = []
         self.inbox = [] # stores incoming messages from another agent
@@ -133,3 +134,10 @@ class ResearchAgent:
     def escalate(self, message: str):
         if self.parent:
             self.send_message(self.parent, message)
+
+    def add_to_research_registry(self, item_type: str, item: str):
+        if not hasattr(self.research_session, 'shared_research_registry'):
+            self.research_session.shared_research_registry = {}
+        if item_type not in self.research_session.shared_research_registry:
+            self.research_session.shared_research_registry[item_type] = []
+        self.research_session.shared_research_registry[item_type].append(item)
