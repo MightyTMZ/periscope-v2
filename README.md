@@ -11,7 +11,11 @@ echo 'OPENROUTER_API_KEY=...' > .env
 .venv/bin/python -m pytest          # tests; no network or API key needed
 ```
 
-Investigations are saved in `periscope.db`. Optional settings in `.env`: `PERISCOPE_BUDGET_USD` (default 3, per investigation), `PERISCOPE_THINKER_MODEL`, `PERISCOPE_READER_MODEL`, `PORT`.
+Optional settings in `.env`: `PERISCOPE_BUDGET_USD` (default 3, per investigation), `PERISCOPE_THINKER_MODEL`, `PERISCOPE_READER_MODEL`, `PERISCOPE_DB` (database path), `PORT`.
+
+### Where investigations are saved
+
+`periscope.db` is a local SQLite file, created automatically, that keeps your investigations across restarts. Each one is a single JSON document holding its sources, observations, insights, brief and follow-up questions. The file is gitignored, so back it up yourself if you care about it: deleting it erases your past investigations.
 
 ## How it works
 
