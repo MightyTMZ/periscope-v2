@@ -29,7 +29,7 @@ Some rules are enforced in code, not left to a model:
 - Research stops at half the budget so there is money left to analyse. Calls already in flight can overshoot slightly.
 
 
-## Intellectual Foundation
+## Intellectual Foundation (Expert-Inspired Approach)
 
 The principle that Periscope v2 operates on is drew from, but not reproduced verbatim from, six foundational books: 
 
