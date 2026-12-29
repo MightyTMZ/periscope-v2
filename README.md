@@ -40,4 +40,13 @@ The principle that Periscope v2 operates on is drew from, but not reproduced ver
 - *The Craft of Research* — Wayne C. Booth, Gregory G. Colomb, Joseph M. Williams, Joseph Bizup, and William T. FitzGerald
 - *Peripheral Vision: Detecting the Weak Signals That Will Make or Break Your Company* — George S. Day and Paul J. H. Schoemaker
 
+<p align="center">
+  <img width="16%" src="https://github.com/user-attachments/assets/dfe3caaa-a0a8-413f-8f9b-8fae58c2f564" />
+  <img width="16%" src="https://github.com/user-attachments/assets/bbb1d57b-22f5-405c-a2fb-f420359deb0c" />
+  <img width="16%" src="https://github.com/user-attachments/assets/7c6f38c9-fc59-46c6-8f99-c6df21655bcd" />
+  <img width="16%" src="https://github.com/user-attachments/assets/8cfee8c9-5885-4ba0-b5aa-a1f9444a4a9d" />
+  <img width="16%" src="https://github.com/user-attachments/assets/dba57e51-7177-42e3-9328-2dc3500fd495" />
+  <img width="16%" src="https://github.com/user-attachments/assets/bc0e9a43-3604-4590-a863-40c71dc106c3" />
+</p>
+
 Their principles and methodologies are translated into the architecture and decision-making processes of Periscope's multiagent AI system (from how agents investigate leads and evaluate evidence to how they challenge assumptions, recognize weak signals, quantify uncertainty, and ultimately determine what matters)
